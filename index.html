@@ -431,7 +431,11 @@
     }];
 
     const items = JSON.parse(localStorage.getItem("tt_universe_items") || "null") || DEFAULT_ITEMS;
-    const profile = JSON.parse(localStorage.getItem("tt_universe_profile") || "null") || { avatar: "", banner: "", links: [] };
+    const profile = JSON.parse(localStorage.getItem("tt_universe_profile") || "null") || {
+  avatar: "avatar.jpg",
+  banner: "banner.jpg",
+  links: []
+};
     if (!Array.isArray(profile.links)) profile.links = [];
 
     let messages = JSON.parse(localStorage.getItem("tt_universe_messages") || "null") || [];
