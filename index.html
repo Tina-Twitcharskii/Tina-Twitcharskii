@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tina&amp;Twitcharskii — Фурри-вселенная</title>
+  <style>
+    :root {
+      --bg: #140a1e; --surface: #221233; --text: #fff7fb; --muted: #d7b9d6;
+      --pink: #ff3ea5; --yellow: #ffd93d;
+      --pink-soft: rgba(255, 62, 165, 0.18); --yellow-soft: rgba(255, 217, 61, 0.18);
+      --border: #4a2a63;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top left, #2a1038 0%, var(--bg) 55%);
+      color: var(--text); line-height: 1.55;
+    }
+    .profile-banner {
+      position: relative; width: 100%; max-width: 1120px; margin: 0 auto;
+      aspect-ratio: 2 / 1; background: linear-gradient(135deg, var(--pink) 0%, var(--yellow) 100%);
+      border-radius: 0 0 18px 18px; overflow: hidden; border: 1px solid var(--border); border-top: none;
+    }
+    .profile-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .profile-banner .banner-empty {
+      display: flex; align-items: center; justify-content: center;
+      height: 100%; color: #2a1038; font-weight: 700; font-size: 0.95rem; text-align: center; padding: 20px;
+    }
+    .profile-head {
+      max-width: 1120px; margin: 0 auto; padding: 0 20px 24px;
+      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .avatar {
+      width: 120px; height: 120px; border-radius: 50%; overflow: hidden;
+      border: 4px solid var(--yellow); background: var(--surface);
+      margin-top: -50px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.8rem; text-align: center; box-shadow: 0 0 0 3px var(--pink);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .profile-titles { flex: 1; min-width: 220px; }
+    .profile-titles h1 {
+      margin: 0 0 6px; font-size: clamp(1.7rem, 4vw, 2.6rem);
+      background: linear-gradient(90deg, var(--pink), var(--yellow));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .profile-titles .subtitle { margin: 0; color: var(--muted); max-width: 720px; }
+    .profile-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .rate-btn {
+      background: linear-gradient(90deg, var(--pink), var(--yellow)); color: #2a1038;
+      border: none; padding: 10px 16px; border-radius: 10px; font-size: 0.92rem;
+      font-weight: 800; cursor: pointer; text-decoration: none; display: inline-block;
+    }
+    .rate-btn:hover { filter: brightness(1.08); }
+
+    /* Цветные ссылки с логотипами */
+    .social-links {
+      max-width: 1120px; margin: 14px auto 0; padding: 0 20px;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    }
+    .social-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); color: var(--yellow);
+      border: 1px solid var(--border); padding: 8px 14px;
+      border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 0.9rem;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .social-link:hover { border-color: var(--yellow); background: var(--yellow-soft); }
+    .social-link svg { width: 20px; height: 20px; flex-shrink: 0; fill: currentColor; }
+    .social-link.yt { color: #ff4d4d; }
+    .social-link.boosty { color: #ff8a00; }
+    .social-link.da { color: #05cc47; }
+
+    /* Блок поддержки */
+    .orders-banner {
+      max-width: 1120px; margin: 14px auto 0; padding: 16px 20px;
+      background: linear-gradient(135deg, rgba(255,62,165,0.18), rgba(255,217,61,0.18));
+      border: 1px solid var(--yellow); border-radius: 16px;
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+    }
+    .orders-banner h2 { margin: 0 0 6px; font-size: 1.25rem; color: var(--yellow); }
+    .orders-banner p { margin: 0; color: var(--text); font-size: 0.95rem; max-width: 760px; }
+    .orders-banner .orders-list { margin: 8px 0 10px; padding-left: 20px; color: var(--text); font-size: 0.95rem; }
+    .orders-banner .orders-list li { margin-bottom: 2px; }
+    .orders-banner .orders-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .top-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; max-width: 1120px; margin: 0 auto; padding: 24px 20px 10px;
+    }
+    .universe-badge {
+      background: var(--yellow); color: #2a1038; padding: 4px 12px;
+      border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+    }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      justify-content: space-between; max-width: 1120px; margin: 0 auto; padding: 14px 20px 0;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 15px; border-radius: 999px; cursor: pointer; font-size: 0.92rem;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--pink); border-color: var(--yellow); color: #fff; }
+    .search-input {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 14px; border-radius: 10px; font-size: 0.92rem; min-width: 220px;
+    }
+    .search-input:focus { outline: 2px solid var(--yellow); border-color: var(--yellow); }
+    main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    .feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card:hover { border-color: var(--yellow); box-shadow: 0 0 0 1px var(--pink); }
+    .media-wrap { background: #1a0d26; cursor: pointer; position: relative; }
+    .media-wrap img, .media-wrap video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .media-count {
+      position: absolute; right: 10px; bottom: 10px; background: rgba(20,10,30,0.85);
+      color: var(--yellow); padding: 2px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    }
+    .post-cover {
+      padding: 22px 18px 10px; background: linear-gradient(135deg, #3a1449 0%, #221233 100%);
+      border-bottom: 1px solid var(--border); cursor: pointer;
+    }
+    .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+    .meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+    .tag { background: var(--pink-soft); color: var(--yellow); padding: 2px 9px; border-radius: 6px; font-weight: 700; }
+    .card-title { margin: 0 0 8px; font-size: 1.12rem; color: var(--yellow); }
+    .card-text { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; flex: 1; white-space: pre-line; }
+    audio { width: 100%; height: 38px; margin-bottom: 12px; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .btn-outline {
+      background: transparent; color: var(--yellow); border: 1px solid var(--yellow);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.88rem;
+      text-decoration: none; display: inline-block; font-weight: 600;
+    }
+    .btn-outline:hover { background: var(--yellow-soft); }
+    .modal {
+      position: fixed; inset: 0; background: rgba(12, 4, 20, 0.9); display: none;
+      align-items: center; justify-content: center; padding: 20px; z-index: 100;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: var(--surface); border: 1px solid var(--yellow); border-radius: 16px;
+      max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px;
+    }
+    .modal-close {
+      float: right; background: var(--bg); color: var(--yellow); border: 1px solid var(--yellow);
+      border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 600;
+    }
+    .modal-media img, .modal-media video { width: 100%; border-radius: 10px; margin: 12px 0; }
+    .modal-media audio { margin: 12px 0; }
+    .modal-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin: 12px 0; }
+    .modal-gallery img {
+      width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; margin: 0;
+      border: 1px solid var(--border); cursor: zoom-in;
+    }
+    .modal-media > img { cursor: zoom-in; }
+    .modal-fulltext { white-space: pre-line; margin-top: 12px; }
+
+    .shop-badge { display: inline-block; padding: 2px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; margin-right: 6px; }
+    .shop-digital { background: var(--yellow); color: #2a1038; }
+    .shop-physical { background: var(--pink); color: #fff; }
+    .price-row { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+    .price {
+      font-size: 1.15rem; font-weight: 800;
+      background: linear-gradient(90deg, var(--pink), var(--yellow));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .buy-btn {
+      background: linear-gradient(90deg, var(--pink), var(--yellow)); color: #2a1038;
+      border: none; padding: 8px 14px; border-radius: 10px; font-weight: 800;
+      cursor: pointer; text-decoration: none; display: inline-block; font-size: 0.9rem;
+    }
+    .buy-btn:hover { filter: brightness(1.08); }
+
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(8, 3, 14, 0.96);
+      display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px;
+      overflow: hidden;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-img-wrap {
+      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; cursor: grab;
+    }
+    .lightbox-img-wrap.dragging { cursor: grabbing; }
+    .lightbox img {
+      max-width: 100%; max-height: 100%; object-fit: contain;
+      border-radius: 10px; box-shadow: 0 0 40px rgba(255, 62, 165, 0.35);
+      transform-origin: center center; transition: transform 0.08s linear;
+      user-select: none; -webkit-user-drag: none; pointer-events: none;
+    }
+    .lightbox-close {
+      position: absolute; top: 16px; right: 20px; background: var(--pink); color: #fff;
+      border: none; width: 42px; height: 42px; border-radius: 50%; font-size: 20px;
+      cursor: pointer; z-index: 3;
+    }
+    .lightbox-close:hover { background: var(--yellow); color: #2a1038; }
+    .lightbox-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255, 217, 61, 0.9); color: #2a1038; border: none;
+      width: 48px; height: 48px; border-radius: 50%; font-size: 24px; cursor: pointer; z-index: 3;
+    }
+    .lightbox-nav:hover { background: var(--pink); color: #fff; }
+    .lightbox-prev { left: 16px; }
+    .lightbox-next { right: 16px; }
+    .lightbox-counter {
+      position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+      color: var(--yellow); font-weight: 700; font-size: 0.95rem;
+      background: rgba(20,10,30,0.7); padding: 4px 12px; border-radius: 999px; z-index: 3;
+    }
+    .lightbox-zoom-info {
+      position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+      color: var(--yellow); font-weight: 700; font-size: 0.85rem;
+      background: rgba(20,10,30,0.7); padding: 4px 12px; border-radius: 999px; z-index: 3;
+    }
+    .lightbox-zoom-btns {
+      position: absolute; bottom: 18px; right: 20px; display: flex; gap: 8px; z-index: 3;
+    }
+    .lightbox-zoom-btns button {
+      background: rgba(255, 217, 61, 0.9); color: #2a1038; border: none;
+      width: 40px; height: 40px; border-radius: 50%; font-size: 20px; font-weight: 800; cursor: pointer;
+    }
+    .lightbox-zoom-btns button:hover { background: var(--pink); color: #fff; }
+
+    /* Заказы */
+    .order-badge {
+      display: inline-block; padding: 2px 9px; border-radius: 6px; font-size: 0.78rem;
+      font-weight: 700; margin-right: 6px; background: var(--pink); color: #fff;
+    }
+    .order-meta { color: var(--muted); font-size: 0.86rem; margin: 0 0 8px; }
+    .form-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  </style>
+</head>
+<body>
+
+  <div class="profile-banner" id="profileBanner">
+    <div class="banner-empty">Шапка профиля (1600×800).</div>
+  </div>
+
+  <div class="profile-head">
+    <div class="avatar" id="profileAvatar">Аватар<br>5000×5000</div>
+    <div class="profile-titles">
+      <h1>Tina&amp;Twitcharskii</h1>
+      <p class="subtitle">
+        Официальный архив мира: истории персонажей, заметки по лору, иллюстрации, выпуски комиксов, анимации, саундтреки и авторские приложения.
+      </p>
+    </div>
+    <div class="profile-actions">
+      <a class="rate-btn" href="https://boosty.to/tina554455/posts/2ca02155-1a7b-45c9-a1af-ad99896d7077?share=success_publish_link" target="_blank" rel="noopener">★ Оценить на Boosty</a>
+    </div>
+  </div>
+
+  <!-- Цветные ссылки с логотипами -->
+  <div class="social-links">
+    <a class="social-link yt" href="https://www.youtube.com/@Tinatwitcharskii" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
+      YouTube
+    </a>
+    <a class="social-link boosty" href="https://boosty.to/tina554455" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm-1-13h2v5h-2zm0 7h2v2h-2z"/></svg>
+      Boosty
+    </a>
+    <a class="social-link da" href="https://www.deviantart.com/tinacatwolfox" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm3.5 7.5-2 3.2h2.5v2h-3.5v2.3h-2v-2.3H7v-2h3.5V10H7V8h3.2l2-3h3.3z"/></svg>
+      DeviantArt
+    </a>
+  </div>
+
+  <!-- Блок поддержки с переходом на Boosty -->
+  <div class="orders-banner" id="ordersBanner">
+    <div>
+      <h2>Поддержать проект и заказать работу</h2>
+      <p>
+        Мы будем рады вашей поддержке! В благодарность за донат или в рамках поддержки
+        нашего творчества мы выполняем заказы разного типа:
+      </p>
+      <ul class="orders-list">
+        <li>рисование артов;</li>
+        <li>создание личного приложения;</li>
+        <li>разработка сайта по индивидуальному заказу;</li>
+        <li>помощь удалённого компьютерного мастера.</li>
+      </ul>
+      <p>
+        Все полученные средства идут на развитие проекта. Если вам нужна помощь
+        или вы хотите поддержать нас — переходите в личные сообщения на Boosty!
+      </p>
+    </div>
+    <div class="orders-btns">
+      <a class="rate-btn" href="https://boosty.to/tina554455" target="_blank" rel="noopener">Написать на Boosty</a>
+      <button type="button" class="btn-outline" id="orderBannerFilterBtn">Смотреть заказы</button>
+    </div>
+  </div>
+
+  <div class="top-bar">
+    <span class="universe-badge">Авторская фурри-вселенная</span>
+  </div>
+
+  <div class="controls">
+    <div class="filters" id="filterBar">
+      <button type="button" class="filter-btn active" data-filter="all">Всё</button>
+      <button type="button" class="filter-btn" data-filter="post">Посты и лор</button>
+      <button type="button" class="filter-btn" data-filter="art">Арты</button>
+      <button type="button" class="filter-btn" data-filter="comics">Комиксы</button>
+      <button type="button" class="filter-btn" data-filter="animation">Анимация</button>
+      <button type="button" class="filter-btn" data-filter="music">Музыка</button>
+      <button type="button" class="filter-btn" data-filter="apps">Приложения</button>
+      <button type="button" class="filter-btn" data-filter="shop">Магазин</button>
+      <button type="button" class="filter-btn" data-filter="orders">Заказы</button>
+    </div>
+    <input type="search" class="search-input" id="searchInput" placeholder="Поиск по названию или герою..." />
+  </div>
+
+  <main>
+    <section class="feed" id="feed"></section>
+  </main>
+
+  <div class="modal" id="viewModal">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeViewModal">Закрыть ✕</button>
+      <div id="viewHeader"></div>
+      <div class="modal-media" id="viewMedia"></div>
+      <div class="modal-fulltext" id="viewText"></div>
+      <div id="viewShop"></div>
+      <div id="viewOrder"></div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <button type="button" class="lightbox-close" id="lightboxClose">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
+    <div class="lightbox-img-wrap" id="lightboxWrap">
+      <img id="lightboxImg" src="" alt="Просмотр" />
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+    <div class="lightbox-zoom-info" id="lightboxZoomInfo">100%</div>
+    <div class="lightbox-zoom-btns">
+      <button type="button" id="zoomOutBtn" title="Уменьшить">−</button>
+      <button type="button" id="zoomResetBtn" title="Сбросить масштаб">⟲</button>
+      <button type="button" id="zoomInBtn" title="Увеличить">+</button>
+    </div>
+  </div>
+
+  <script>
+    const CAT_NAMES = {
+      post: "Пост / Лор", art: "Арт", comics: "Комикс",
+      animation: "Анимация", music: "Музыка", apps: "Приложение",
+      shop: "Магазин", orders: "Заказы"
+    };
+    const ORDER_NAMES = {
+      art: "Рисование артов",
+      app: "Личное приложение",
+      site: "Сайт по заказу",
+      helper: "Удалённый помощник по компьютеру",
+      other: "Другое"
+    };
+
+    const DEFAULT_ITEMS = [{
+      id: 1, category: "post", date: "25 дек 2026",
+      title: "Добро пожаловать во вселенную Tina&Twitcharskii",
+      mediaUrls: [], mediaUrl: "", mediaType: "none",
+      text: "Здесь собраны истории персонажей, заметки по лору, арты, комиксы, анимации, музыка и приложения."
+    }];
+
+    const items = JSON.parse(localStorage.getItem("tt_universe_items") || "null") || DEFAULT_ITEMS;
+
+    let currentFilter = "all";
+
+    const feed = document.getElementById("feed");
+    const searchInput = document.getElementById("searchInput");
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    /* ---------- Лайтбокс с зумом ---------- */
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxWrap = document.getElementById("lightboxWrap");
+    const lightboxCounter = document.getElementById("lightboxCounter");
+    const lightboxZoomInfo = document.getElementById("lightboxZoomInfo");
+
+    let lbImages = [];
+    let lbIndex = 0;
+    let zoom = 1;
+    let panX = 0, panY = 0;
+    let dragging = false, dragStartX = 0, dragStartY = 0;
+
+    function applyTransform() {
+      lightboxImg.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+      lightboxZoomInfo.textContent = Math.round(zoom * 100) + "%";
+    }
+    function resetZoom() { zoom = 1; panX = 0; panY = 0; applyTransform(); }
+    function setZoom(newZoom, clientX, clientY) {
+      const min = 0.5, max = 8;
+      const oldZoom = zoom;
+      zoom = Math.max(min, Math.min(max, newZoom));
+      if (clientX !== undefined && clientY !== undefined) {
+        const rect = lightboxImg.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = clientX - cx;
+        const dy = clientY - cy;
+        const ratio = zoom / oldZoom;
+        panX = dx - (dx - panX) * ratio;
+        panY = dy - (dy - panY) * ratio;
+      }
+      applyTransform();
+    }
+
+    function openLightbox(images, index) {
+      if (!images || images.length === 0) return;
+      lbImages = images;
+      lbIndex = Math.max(0, Math.min(index, images.length - 1));
+      resetZoom();
+      updateLightbox();
+      lightbox.classList.add("open");
+    }
+    function updateLightbox() {
+      lightboxImg.src = lbImages[lbIndex];
+      lightboxCounter.textContent = lbImages.length > 1 ? `${lbIndex + 1} / ${lbImages.length}` : "";
+      document.getElementById("lightboxPrev").style.display = lbImages.length > 1 ? "block" : "none";
+      document.getElementById("lightboxNext").style.display = lbImages.length > 1 ? "block" : "none";
+      resetZoom();
+    }
+    function closeLightbox() { lightbox.classList.remove("open"); }
+
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    document.getElementById("lightboxPrev").addEventListener("click", (e) => {
+      e.stopPropagation();
+      lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length;
+      updateLightbox();
+    });
+    document.getElementById("lightboxNext").addEventListener("click", (e) => {
+      e.stopPropagation();
+      lbIndex = (lbIndex + 1) % lbImages.length;
+      updateLightbox();
+    });
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    lightbox.addEventListener("wheel", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+      setZoom(zoom * factor, e.clientX, e.clientY);
+    }, { passive: false });
+
+    document.getElementById("zoomInBtn").addEventListener("click", (e) => { e.stopPropagation(); setZoom(zoom * 1.25); });
+    document.getElementById("zoomOutBtn").addEventListener("click", (e) => { e.stopPropagation(); setZoom(zoom / 1.25); });
+    document.getElementById("zoomResetBtn").addEventListener("click", (e) => { e.stopPropagation(); resetZoom(); });
+
+    lightboxWrap.addEventListener("mousedown", (e) => {
+      if (zoom <= 1) return;
+      dragging = true;
+      dragStartX = e.clientX - panX;
+      dragStartY = e.clientY - panY;
+      lightboxWrap.classList.add("dragging");
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!dragging) return;
+      panX = e.clientX - dragStartX;
+      panY = e.clientY - dragStartY;
+      applyTransform();
+    });
+    window.addEventListener("mouseup", () => {
+      dragging = false;
+      lightboxWrap.classList.remove("dragging");
+    });
+
+    /* ---------- Карточки ---------- */
+    function renderFeed() {
+      const q = searchInput.value.trim().toLowerCase();
+      feed.innerHTML = "";
+      const filtered = items.filter((item) => {
+        const matchCat = currentFilter === "all" || item.category === currentFilter;
+        const matchText = (item.title + " " + item.text).toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+      if (filtered.length === 0) {
+        feed.innerHTML = '<p style="color: var(--muted);">В этом разделе пока пусто.</p>';
+        return;
+      }
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const imageUrls = (item.mediaUrls && item.mediaUrls.length)
+          ? item.mediaUrls
+          : (item.mediaType === "image" && item.mediaUrl ? [item.mediaUrl] : []);
+        const hasImage = imageUrls.length > 0;
+        const hasVideo = item.mediaUrl && item.mediaType === "video";
+        const hasAudio = item.mediaUrl && item.mediaType === "audio";
+
+        let mediaHtml = "";
+        if (hasImage) {
+          mediaHtml = `<div class="media-wrap" data-view="${item.id}">
+            <img src="${escapeHtml(imageUrls[0])}" alt="${escapeHtml(item.title)}" loading="lazy" />
+            ${imageUrls.length > 1 ? `<span class="media-count">+${imageUrls.length - 1}</span>` : ""}
+          </div>`;
+        } else if (hasVideo) {
+          mediaHtml = `<div class="media-wrap" data-view="${item.id}">
+            <video src="${escapeHtml(item.mediaUrl)}" controls preload="metadata"></video>
+          </div>`;
+        } else if (item.category === "post" && !item.mediaUrl) {
+          mediaHtml = `<div class="post-cover" data-view="${item.id}">
+            <div class="meta"><span class="tag">${CAT_NAMES[item.category]}</span><span>${escapeHtml(item.date)}</span></div>
+            <strong>${escapeHtml(item.title)}</strong>
+          </div>`;
+        }
+
+        const headerInBody = (item.category === "post" && !item.mediaUrl && !hasImage)
+          ? ""
+          : `<div class="meta"><span class="tag">${CAT_NAMES[item.category] || escapeHtml(item.category)}</span><span>${escapeHtml(item.date)}</span></div>
+             <h3 class="card-title">${escapeHtml(item.title)}</h3>`;
+        const audioHtml = hasAudio ? `<audio src="${escapeHtml(item.mediaUrl)}" controls preload="metadata"></audio>` : "";
+        const appBtn = (item.category === "apps" && item.mediaUrl)
+          ? `<a class="btn-outline" href="${escapeHtml(item.mediaUrl)}" target="_blank" rel="noopener" download>Скачать</a>` : "";
+        const shortText = item.text.length > 140 ? item.text.slice(0, 140) + "..." : item.text;
+
+        let shopHtml = "";
+        if (item.category === "shop") {
+          const typeLabel = item.shopType === "physical" ? "Физический" : "Цифровой";
+          const typeClass = item.shopType === "physical" ? "shop-physical" : "shop-digital";
+          const priceText = item.price ? escapeHtml(item.price) : "Цена не указана";
+          const buy = item.buyUrl
+            ? `<a class="buy-btn" href="${escapeHtml(item.buyUrl)}" target="_blank" rel="noopener">Купить</a>`
+            : "";
+          shopHtml = `<div class="price-row">
+              <span class="shop-badge ${typeClass}">${typeLabel}</span>
+              <span class="price">${priceText}</span>
+              ${buy}
+            </div>`;
+        }
+
+        let orderHtml = "";
+        if (item.category === "orders") {
+          const typeLabel = ORDER_NAMES[item.orderType] || "Заказ";
+          const priceText = item.orderPrice ? escapeHtml(item.orderPrice) : "Цена по договорённости";
+          const termText = item.orderTerm ? ` · срок: ${escapeHtml(item.orderTerm)}` : "";
+          orderHtml = `<div class="order-meta">
+              <span class="order-badge">${escapeHtml(typeLabel)}</span>
+              <span class="price">${priceText}</span>${termText}
+            </div>`;
+        }
+
+        card.innerHTML = mediaHtml +
+          `<div class="card-body">
+            ${headerInBody}${audioHtml}
+            <p class="card-text">${escapeHtml(shortText)}</p>
+            ${shopHtml}
+            ${orderHtml}
+            <div class="card-actions">
+              <button type="button" class="btn-outline" data-view="${item.id}">Открыть</button>
+              ${item.category === "orders" ? `<a class="btn-outline" href="https://boosty.to/tina554455" target="_blank" rel="noopener">Написать на Boosty</a>` : ""}
+              ${appBtn}
+            </div>
+          </div>`;
+        feed.appendChild(card);
+      });
+    }
+
+    /* ---------- Фильтры и поиск ---------- */
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderFeed();
+    });
+    searchInput.addEventListener("input", renderFeed);
+
+    /* ---------- Просмотр ---------- */
+    feed.addEventListener("click", (e) => {
+      const viewTarget = e.target.closest("[data-view]");
+      if (!viewTarget) return;
+      const item = items.find((i) => String(i.id) === viewTarget.dataset.view);
+      if (!item) return;
+      document.getElementById("viewHeader").innerHTML =
+        `<div class="meta"><span class="tag">${CAT_NAMES[item.category] || escapeHtml(item.category)}</span><span>${escapeHtml(item.date)}</span></div>
+         <h2>${escapeHtml(item.title)}</h2>`;
+      const vm = document.getElementById("viewMedia");
+      vm.innerHTML = "";
+      const imageUrls = (item.mediaUrls && item.mediaUrls.length)
+        ? item.mediaUrls
+        : (item.mediaType === "image" && item.mediaUrl ? [item.mediaUrl] : []);
+
+      if (imageUrls.length > 1) {
+        vm.innerHTML = `<div class="modal-gallery">` +
+          imageUrls.map((u, idx) =>
+            `<img src="${escapeHtml(u)}" alt="${escapeHtml(item.title)}" data-lb-index="${idx}" />`
+          ).join("") + `</div>`;
+      } else if (imageUrls.length === 1) {
+        vm.innerHTML = `<img src="${escapeHtml(imageUrls[0])}" alt="${escapeHtml(item.title)}" data-lb-index="0" />`;
+      } else if (item.mediaUrl && item.mediaType === "video") {
+        vm.innerHTML = `<video src="${escapeHtml(item.mediaUrl)}" controls preload="metadata"></video>`;
+      } else if (item.mediaUrl && item.mediaType === "audio") {
+        vm.innerHTML = `<audio src="${escapeHtml(item.mediaUrl)}" controls preload="metadata"></audio>`;
+      } else if (item.category === "apps" && item.mediaUrl) {
+        vm.innerHTML = `<a class="btn-outline" href="${escapeHtml(item.mediaUrl)}" target="_blank" rel="noopener" download>Скачать приложение</a>`;
+      }
+
+      vm.querySelectorAll("img[data-lb-index]").forEach((img) => {
+        img.addEventListener("click", () => {
+          openLightbox(imageUrls, Number(img.dataset.lbIndex));
+        });
+      });
+
+      document.getElementById("viewText").textContent = item.text;
+
+      const vs = document.getElementById("viewShop");
+      if (item.category === "shop") {
+        const typeLabel = item.shopType === "physical" ? "Физический товар" : "Цифровой товар";
+        const typeClass = item.shopType === "physical" ? "shop-physical" : "shop-digital";
+        const priceText = item.price ? escapeHtml(item.price) : "Цена не указана";
+        const buy = item.buyUrl
+          ? `<a class="buy-btn" href="${escapeHtml(item.buyUrl)}" target="_blank" rel="noopener">Купить</a>`
+          : "";
+        vs.innerHTML = `<div class="price-row">
+            <span class="shop-badge ${typeClass}">${typeLabel}</span>
+            <span class="price">${priceText}</span>
+            ${buy}
+          </div>`;
+      } else {
+        vs.innerHTML = "";
+      }
+
+      const vo = document.getElementById("viewOrder");
+      if (item.category === "orders") {
+        const typeLabel = ORDER_NAMES[item.orderType] || "Заказ";
+        const priceText = item.orderPrice ? escapeHtml(item.orderPrice) : "Цена по договорённости";
+        const termText = item.orderTerm ? escapeHtml(item.orderTerm) : "—";
+        const contactText = item.orderContact ? escapeHtml(item.orderContact) : "—";
+        vo.innerHTML = `<div class="order-meta">
+            <span class="order-badge">${escapeHtml(typeLabel)}</span>
+            <span class="price">${priceText}</span>
+          </div>
+          <p style="color: var(--muted);">Срок: ${termText}</p>
+          <p style="color: var(--muted);">Контакт: ${contactText}</p>
+          <a class="buy-btn" href="https://boosty.to/tina554455" target="_blank" rel="noopener">Написать на Boosty</a>`;
+      } else {
+        vo.innerHTML = "";
+      }
+
+      document.getElementById("viewModal").classList.add("open");
+    });
+
+    document.getElementById("closeViewModal").addEventListener("click", () => {
+      document.getElementById("viewModal").classList.remove("open");
+      document.getElementById("viewMedia").innerHTML = "";
+    });
+
+    /* Кнопка фильтра заказов */
+    const orderBannerFilterBtn = document.getElementById("orderBannerFilterBtn");
+    if (orderBannerFilterBtn) {
+      orderBannerFilterBtn.addEventListener("click", () => {
+        const btn = document.querySelector('.filter-btn[data-filter="orders"]');
+        if (btn) btn.click();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    /* Закрытие модалок по фону и Esc */
+    document.querySelectorAll(".modal").forEach((modal) => {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+    });
+    document.addEventListener("keydown", (e) => {
+      if (lightbox.classList.contains("open")) {
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft" && lbImages.length > 1) {
+          lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length; updateLightbox();
+        }
+        if (e.key === "ArrowRight" && lbImages.length > 1) {
+          lbIndex = (lbIndex + 1) % lbImages.length; updateLightbox();
+        }
+        return;
+      }
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal.open").forEach((m) => m.classList.remove("open"));
+      }
+    });
+
+    /* ---------- Старт ---------- */
+    renderFeed();
+  </script>
+</body>
+</html>
