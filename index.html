@@ -243,6 +243,67 @@
     }
     .order-meta { color: var(--muted); font-size: 0.86rem; margin: 0 0 8px; }
     .form-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    @media (max-width: 600px) {
+  .profile-head {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 16px 20px;
+    gap: 10px;
+  }
+  .avatar {
+    width: 100px;
+    height: 100px;
+    margin-top: -40px;
+  }
+  .profile-titles h1 {
+    font-size: 1.8rem;
+  }
+  .profile-actions {
+    width: 100%;
+  }
+  .social-links {
+    padding: 0 16px;
+    justify-content: flex-start;
+  }
+  .orders-banner {
+    padding: 14px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .orders-btns {
+    width: 100%;
+  }
+  .orders-btns a,
+  .orders-btns button {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  .controls {
+    padding: 12px 16px 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filters {
+    gap: 6px;
+  }
+  .filter-btn {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+  .search-input {
+    width: 100%;
+    min-width: 0;
+  }
+  main {
+    padding: 20px 16px 40px;
+  }
+  .feed {
+    grid-template-columns: 1fr;
+  }
+  .profile-banner {
+    border-radius: 0 0 14px 14px;
+  }
+}
   </style>
 </head>
 <body>
